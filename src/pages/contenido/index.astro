@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('es-CO', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<Layout
+  title="Contenido"
+  description="Análisis jurídicos, cambios normativos y recomendaciones prácticas de Uptres Legal."
+>
+
+  <!-- ===== HERO ===== -->
+  <section class="bg-navy min-h-[45vh] flex items-end pb-20">
+    <div class="max-w-7xl mx-auto px-8 pt-32 w-full">
+      <p class="text-gold uppercase tracking-[0.3em] text-xs font-medium mb-6">CONTENIDO</p>
+      <h1 class="text-6xl md:text-7xl font-black text-white leading-none">
+        Actualidad Jurídica
+      </h1>
+      <div class="w-20 h-0.5 bg-gold my-6"></div>
+      <p class="text-white/60 text-lg max-w-2xl leading-relaxed">
+        Compartimos análisis jurídicos, cambios normativos y recomendaciones prácticas para
+        que tu empresa tome decisiones informadas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== BLOG GRID ===== -->
+  <section class="py-24" style="background-color: #FAFAF8;">
+    <div class="max-w-7xl mx-auto px-8">
+
+      {posts.length === 0 ? (
+        <div class="text-center py-20">
+          <p class="text-gold text-xs uppercase tracking-[0.3em] font-medium mb-4">Próximamente</p>
+          <p class="text-navy text-2xl font-black mb-4">Estamos preparando contenido</p>
+          <p class="text-dark-text text-base">
+            Próximamente publicaremos artículos y análisis jurídicos para tu empresa.
+          </p>
+        </div>
+      ) : (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post) => (
+            <article class="bg-white rounded-xl p-8 border border-gray-100 hover:shadow-md hover:border-gold/20 transition-all duration-200 flex flex-col">
+              {post.data.category && (
+                <span class="text-xs uppercase tracking-widest text-gold font-medium mb-4 block">
+                  {post.data.category}
+                </span>
+              )}
+              <h2 class="text-navy font-bold text-xl mb-3 leading-tight flex-1">
+                {post.data.title}
+              </h2>
+              <p class="text-dark-text/50 text-xs mb-4">
+                {formatDate(post.data.date)}
+              </p>
+              <p class="text-dark-text text-sm leading-relaxed mb-6">
+                {post.data.excerpt}
+              </p>
+              <a
+                href={`/contenido/${post.id}`}
+                class="text-navy font-semibold text-sm hover:text-gold transition-colors duration-200"
+              >
+                Leer más →
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
+
+    </div>
+  </section>
+
+</Layout>

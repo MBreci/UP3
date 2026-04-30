@@ -1,0 +1,61 @@
+---
+interface Props {
+  size?: number;
+  mode?: 'default' | 'mono-navy' | 'mono-light' | 'mono-gold';
+  showTagline?: boolean;
+}
+
+const { size = 1, mode = 'default', showTagline = true } = Astro.props;
+
+const c = {
+  default:     { up: '#DBA865', tres: '#FFFFFF', tag: '#FFFFFF', ch1: '#DBA865', ch2: '#FFFFFF', ch3: '#DBA865' },
+  'mono-light':{ up: '#DBA865', tres: '#FFFFFF', tag: '#FFFFFF', ch1: '#DBA865', ch2: '#FFFFFF', ch3: '#DBA865' },
+  'mono-navy': { up: '#0A2D4E', tres: '#0A2D4E', tag: '#0A2D4E', ch1: '#0A2D4E', ch2: '#0A2D4E', ch3: '#0A2D4E' },
+  'mono-gold': { up: '#DBA865', tres: '#DBA865', tag: '#DBA865', ch1: '#DBA865', ch2: '#DBA865', ch3: '#DBA865' },
+}[mode];
+
+const s        = size;
+const fs       = 56 * s;
+const chevW    = 56 * s;          // SVG container wide enough for the wider navy chevron
+const chevH    = 44 * s;
+// Gold tips: x=9–47 (span=38 + 6.5 stroke → ~45px visual), center=28
+// Navy tips: x=5–51 (span=46 + 6.5 stroke → ~53px visual), center=28
+// Both centered at 147.5px from left edge of "U" at size=1
+const upOffset = 120 * s;
+const tagSize  = 16 * s;
+---
+
+<div style={`display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;font-family:'Montserrat',sans-serif;`}>
+
+  <!-- Row 1: chevrons, offset to float above the UP|TRES junction -->
+  <div style={`padding-left:${upOffset}px; margin-bottom:${-5*s}px;`}>
+    <svg
+      width={chevW}
+      height={chevH}
+      viewBox="0 0 56 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- top chevron (gold, narrow) -->
+      <path d="M 9 17 L 28 3  L 47 17" stroke={c.ch1} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- mid chevron (navy, wider) -->
+      <path d="M 5 30 L 28 16 L 51 30" stroke={c.ch2} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- bottom chevron (gold, narrow) -->
+      <path d="M 9 43 L 28 29 L 47 43" stroke={c.ch3} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Row 2: UP TRES on the same baseline -->
+  <div style="display:inline-flex;align-items:baseline;gap:0;">
+    <span style={`font-weight:800;font-size:${fs}px;color:${c.up};letter-spacing:-0.02em;line-height:1;`}>UP</span>
+    <span style={`font-weight:800;font-size:${fs}px;color:${c.tres};letter-spacing:-0.02em;line-height:1;`}>TRES</span>
+  </div>
+
+  <!-- Row 3: tagline -->
+  {showTagline && (
+    <div style={`font-style:italic;font-weight:500;font-size:${tagSize}px;color:${c.tag};margin-top:${5*s}px;letter-spacing:0.06em;align-self:center;`}>
+      LEGAL S.A.S.
+    </div>
+  )}
+
+</div>

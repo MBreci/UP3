@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const teamMembers = [
+  { initials: 'K', name: 'Karen', role: 'Abogada', note: 'Perfil profesional próximamente' },
+  { initials: 'J', name: 'Julián', role: 'Abogado', note: 'Perfil profesional próximamente' },
+  { initials: 'MB', name: 'Miguel Breci Ramírez', role: 'Abogado', note: 'Perfil profesional próximamente' },
+];
+---
+
+<Layout
+  title="Nuestro Equipo"
+  description="Conoce el equipo de Uptres Legal S.A.S. — abogados con enfoque estratégico para tu empresa en Bogotá, Colombia."
+>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="bg-navy min-h-[55vh] flex items-end pb-20">
+    <div class="max-w-7xl mx-auto px-8 pt-32 w-full">
+      <p class="text-gold uppercase tracking-[0.3em] text-xs font-medium mb-6">NOSOTROS</p>
+      <h1 class="text-6xl md:text-7xl font-black text-white leading-none">
+        Nuestro Equipo
+      </h1>
+      <div class="w-20 h-0.5 bg-gold my-6"></div>
+      <p class="text-white/60 text-lg max-w-2xl leading-relaxed">
+        Uptres Legal es una firma orientada a brindar soluciones jurídicas empresariales con
+        enfoque estratégico, acompañando a emprendedores y empresas en cada etapa de su crecimiento.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: FIRMA INTRO ===== -->
+  <section class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="grid md:grid-cols-2 gap-20 items-center">
+
+        <!-- Left: large quote -->
+        <blockquote class="text-navy text-2xl md:text-3xl font-bold italic leading-relaxed">
+          "Convertimos el derecho en una herramienta de respaldo y crecimiento para cada empresa
+          que acompañamos."
+        </blockquote>
+
+        <!-- Right: stats -->
+        <div class="flex flex-col gap-8">
+          <div>
+            <p class="text-gold font-black text-5xl leading-none">15+</p>
+            <p class="text-dark-text text-sm uppercase tracking-widest mt-1">Años de experiencia combinada</p>
+          </div>
+          <div class="w-12 h-px bg-gold/30"></div>
+          <div>
+            <p class="text-gold font-black text-5xl leading-none">3</p>
+            <p class="text-dark-text text-sm uppercase tracking-widest mt-1">Abogados especializados</p>
+          </div>
+          <div class="w-12 h-px bg-gold/30"></div>
+          <div>
+            <p class="text-gold font-black text-5xl leading-none">Bogotá</p>
+            <p class="text-dark-text text-sm uppercase tracking-widest mt-1">Colombia</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: TEAM CARDS ===== -->
+  <section class="py-24" style="background-color: #FAFAF8;">
+    <div class="max-w-7xl mx-auto px-8">
+      <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-4">NUESTRO EQUIPO</p>
+      <h2 class="text-3xl md:text-4xl font-black text-navy mb-12 leading-tight">
+        Los abogados detrás de Uptres
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {teamMembers.map((member) => (
+          <div class="bg-white rounded-2xl p-8 border border-gray-100 hover:border-gold/30 hover:shadow-md transition-all duration-300">
+            <div class="bg-navy text-gold font-black text-2xl rounded-full w-16 h-16 flex items-center justify-center select-none">
+              {member.initials}
+            </div>
+            <h3 class="text-navy font-bold text-lg mt-5">{member.name}</h3>
+            <div class="w-8 h-0.5 bg-gold my-3"></div>
+            <p class="text-xs uppercase tracking-widest text-dark-text/60">{member.role}</p>
+            <p class="text-sm italic text-dark-text/50 mt-2">{member.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: PROMESA ===== -->
+  <section class="bg-navy py-24">
+    <div class="max-w-4xl mx-auto px-8 text-center">
+      <p class="text-gold uppercase tracking-[0.3em] text-xs font-medium mb-6">NUESTRA PROMESA</p>
+      <h2 class="text-white text-4xl md:text-5xl font-black leading-tight">
+        Criterio. Responsabilidad. Visión estratégica.
+      </h2>
+      <div class="w-20 h-0.5 bg-gold mx-auto my-8"></div>
+      <p class="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed mb-6">
+        Actuamos con criterio, responsabilidad y visión estratégica, ofreciendo soluciones
+        diseñadas a la medida de cada cliente.
+      </p>
+      <p class="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed mb-12">
+        Construimos relaciones basadas en la confianza, la transparencia y el cumplimiento.
+      </p>
+      <a
+        href="/contacto"
+        class="inline-block bg-gold text-navy font-bold px-8 py-4 text-sm tracking-wide hover:bg-gold/90 transition-colors duration-200"
+      >
+        Hablar con nosotros
+      </a>
+    </div>
+  </section>
+
+</Layout>

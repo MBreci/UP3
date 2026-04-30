@@ -1,0 +1,16 @@
+---
+interface Props {
+  size?: number;
+  color?: string;
+  accent?: string;
+}
+
+const { size = 32, color = '#0A2D4E', accent = '#DBA865' } = Astro.props;
+const height = size * (56 / 42);
+---
+
+<svg width={size} height={height} viewBox="0 0 42 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 4 22 L 21 6 L 38 22" stroke={color} stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 4 36 L 21 20 L 38 36" stroke={accent} stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 4 50 L 21 34 L 38 50" stroke={color} stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

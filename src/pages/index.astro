@@ -1,0 +1,198 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Inicio"
+  description="Uptres Legal S.A.S. — Asesoría jurídica que impulsa tu negocio. Servicios jurídicos claros, ágiles y estratégicos para emprendedores y empresas en Bogotá, Colombia."
+>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="bg-navy min-h-screen flex items-center">
+    <div class="max-w-7xl mx-auto px-8 pt-32 pb-24 w-full">
+      <p class="text-gold uppercase tracking-[0.3em] text-xs font-medium mb-6">UPTRES LEGAL</p>
+      <h1 class="font-black leading-none text-6xl md:text-8xl mb-0">
+        <span class="block text-white">Asesoría jurídica</span>
+        <span class="block text-white">que impulsa</span>
+        <span class="block text-white">tu <span class="text-gold">negocio.</span></span>
+      </h1>
+      <div class="w-20 h-0.5 bg-gold my-8"></div>
+      <p class="max-w-xl text-white/60 text-lg leading-relaxed mb-10">
+        Transformamos el derecho en una herramienta de crecimiento empresarial. Servicios jurídicos
+        claros, ágiles y diseñados para prevenir riesgos y potenciar oportunidades.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a
+          href="/servicios"
+          class="bg-gold text-navy font-bold px-8 py-4 text-sm tracking-wide hover:bg-gold/90 transition-colors duration-200 inline-block text-center"
+        >
+          Ver soluciones
+        </a>
+        <a
+          href="/contacto"
+          class="border border-white/40 text-white px-8 py-4 text-sm tracking-wide hover:border-white transition-colors duration-200 inline-block text-center"
+        >
+          Agendar asesoría
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: PROPUESTA ===== -->
+  <section class="bg-white py-28">
+    <div class="max-w-7xl mx-auto px-8">
+      <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-8">NUESTRA PROPUESTA</p>
+      <div class="grid md:grid-cols-2 gap-20 items-start">
+        <!-- Left -->
+        <h2 class="text-4xl md:text-5xl font-black text-navy leading-tight">
+          El derecho como herramienta de optimización y crecimiento
+        </h2>
+        <!-- Right -->
+        <div>
+          <p class="text-dark-text text-base leading-relaxed mb-6">
+            En Uptres Legal partimos de una idea simple: el derecho no debe frenar a una empresa,
+            debe ayudarla a crecer. Por eso no trabajamos desde esquemas tradicionales. Diseñamos
+            servicios jurídicos estructurados como soluciones concretas, pensadas para responder a
+            necesidades específicas y ejecutarse de forma clara, ágil y sencilla. Nuestro enfoque
+            combina análisis jurídico con lógica empresarial, permitiendo que cada decisión tenga
+            sustento, cada proceso tenga orden y cada riesgo pueda ser anticipado.
+          </p>
+          <div class="w-12 h-px bg-gold my-6"></div>
+          <p class="text-navy font-semibold text-lg leading-snug">
+            Nos enfocamos en la prevención, la estructuración y la toma de decisiones estratégicas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: SOLUCIONES ===== -->
+  <section class="py-28" style="background-color: #FAFAF8;">
+    <div class="max-w-7xl mx-auto px-8">
+      <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-4">NUESTRAS SOLUCIONES</p>
+      <h2 class="text-3xl md:text-4xl font-black text-navy max-w-2xl mb-16 leading-tight">
+        Contamos con planes estratégicos diseñados como soluciones concretas a problemas reales
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card: Crea tu empresa -->
+        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
+          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="7" width="18" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+          </svg>
+          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Crea tu empresa</h3>
+          <p class="text-dark-text text-sm leading-relaxed flex-1">
+            Formaliza tu emprendimiento con una base jurídica sólida y estable.
+          </p>
+          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
+        </div>
+
+        <!-- Card: Protege tu marca -->
+        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
+          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Protege tu marca</h3>
+          <p class="text-dark-text text-sm leading-relaxed flex-1">
+            Asegura el activo intangible más importante de tu negocio y evita conflictos futuros.
+          </p>
+          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
+        </div>
+
+        <!-- Card: Cumplimiento laboral -->
+        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
+          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Cumplimiento laboral</h3>
+          <p class="text-dark-text text-sm leading-relaxed flex-1">
+            Minimiza riesgos legales y fortalece la estructura laboral de tu empresa.
+          </p>
+          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
+        </div>
+
+        <!-- Card: Recuperación de Cartera -->
+        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
+          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Recuperación de Cartera</h3>
+          <p class="text-dark-text text-sm leading-relaxed flex-1">
+            Te ayudamos en el proceso de recuperación y cobro de la cartera vencida.
+          </p>
+          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: ENFOQUE ===== -->
+  <section class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="grid md:grid-cols-2 gap-20 items-start">
+
+        <!-- Left: heading + description -->
+        <div>
+          <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-4">ENFOQUE UPTRES</p>
+          <h2 class="text-4xl font-black text-navy mb-4 leading-tight">
+            Más que abogados, aliados estratégicos
+          </h2>
+          <p class="text-dark-text text-base leading-relaxed">
+            Brindamos soluciones jurídicas diseñadas a la medida de cada cliente, con enfoque
+            estratégico, responsabilidad y compromiso. Más que un servicio, ofrecemos respaldo,
+            seguridad y la tranquilidad de tomar decisiones informadas.
+          </p>
+        </div>
+
+        <!-- Right: pillars list -->
+        <div class="flex flex-col gap-5">
+          {[
+            'Enfoque empresarial del derecho',
+            'Servicios estructurados y claros',
+            'Prevención de riesgos',
+            'Acompañamiento cercano',
+            'Respuesta ágil y oportuna',
+          ].map((item) => (
+            <div class="flex items-center gap-4">
+              <svg class="flex-shrink-0 text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="4,14 10,20 20,6"/>
+              </svg>
+              <span class="text-navy font-medium text-base">{item}</span>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: CTA FINAL ===== -->
+  <section class="bg-navy py-24">
+    <div class="max-w-4xl mx-auto px-8 text-center">
+      <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+        Protege tu empresa hoy y evita problemas mañana
+      </h2>
+      <p class="text-white/60 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+        Brindamos soluciones jurídicas diseñadas a la medida de cada cliente, con enfoque
+        estratégico, responsabilidad y compromiso.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/servicios"
+          class="bg-gold text-navy font-bold px-8 py-4 text-sm tracking-wide hover:bg-gold/90 transition-colors duration-200 inline-block"
+        >
+          Ver soluciones
+        </a>
+        <a
+          href="/contacto"
+          class="border border-white/40 text-white px-8 py-4 text-sm tracking-wide hover:border-white transition-colors duration-200 inline-block"
+        >
+          Agendar asesoría
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
