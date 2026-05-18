@@ -3,196 +3,399 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Inicio"
-  description="Uptres Legal S.A.S. — Asesoría jurídica que impulsa tu negocio. Servicios jurídicos claros, ágiles y estratégicos para emprendedores y empresas en Bogotá, Colombia."
+  title="Uptres Legal — Asesoría jurídica que transforma tu negocio"
+  description="Uptres Legal S.A.S. — Asesoría jurídica que transforma tu negocio. Servicios jurídicos claros, ágiles y estratégicos para emprendedores y empresas en Bogotá, Colombia."
 >
 
-  <!-- ===== SECTION 1: HERO ===== -->
-  <section class="bg-navy min-h-screen flex items-center">
-    <div class="max-w-7xl mx-auto px-8 pt-32 pb-24 w-full">
-      <p class="text-gold uppercase tracking-[0.3em] text-xs font-medium mb-6">UPTRES LEGAL</p>
-      <h1 class="font-black leading-none text-6xl md:text-8xl mb-0">
-        <span class="block text-white">Asesoría jurídica</span>
-        <span class="block text-white">que impulsa</span>
-        <span class="block text-white">tu <span class="text-gold">negocio.</span></span>
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo (color sobre claro, blanco sobre oscuro) -->
+      <a href="#inicio" class="flex-shrink-0" onclick="smoothScroll(event,'inicio')">
+        <svg id="logo-color" width="76" height="54" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="52" font-family="Arial Black, sans-serif" font-weight="900" font-size="58" fill="#C8A453">UP</text>
+          <polyline points="110,6 128,26 146,6" fill="none" stroke="#C8A453" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="110,24 128,44 146,24" fill="none" stroke="#0A2D4C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="110,42 128,62 146,42" fill="none" stroke="#C8A453" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="0" y="108" font-family="Arial Black, sans-serif" font-weight="900" font-size="58" fill="#0A2D4C">TRES</text>
+          <text x="10" y="132" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="8" fill="#0A2D4C">LEGAL</text>
+        </svg>
+        <svg id="logo-white" width="76" height="54" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none">
+          <text x="0" y="52" font-family="Arial Black, sans-serif" font-weight="900" font-size="58" fill="#C8A453">UP</text>
+          <polyline points="110,6 128,26 146,6" fill="none" stroke="#C8A453" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="110,24 128,44 146,24" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="110,42 128,62 146,42" fill="none" stroke="#C8A453" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="0" y="108" font-family="Arial Black, sans-serif" font-weight="900" font-size="58" fill="white">TRES</text>
+          <text x="10" y="132" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="8" fill="white">LEGAL</text>
+        </svg>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-2">
+        <li><a href="#nosotros" onclick="smoothScroll(event,'nosotros')" class="nav-link px-4 py-2 font-semibold text-sm tracking-wide">Nosotros</a></li>
+        <li class="h-5 w-px" style="background:rgba(200,164,83,0.6)"></li>
+        <li><a href="#servicios" onclick="smoothScroll(event,'servicios')" class="nav-link px-4 py-2 font-semibold text-sm tracking-wide">Servicios</a></li>
+        <li class="h-5 w-px" style="background:rgba(200,164,83,0.6)"></li>
+        <li><a href="#testimonios" onclick="smoothScroll(event,'testimonios')" class="nav-link px-4 py-2 font-semibold text-sm tracking-wide">Testimonios</a></li>
+        <li class="h-5 w-px" style="background:rgba(200,164,83,0.6)"></li>
+        <li><a href="#contacto" onclick="smoothScroll(event,'contacto')" class="nav-link px-4 py-2 font-semibold text-sm tracking-wide">Contacto</a></li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-center" aria-label="Menú">
+        <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="hl1"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="hl2"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all duration-300" id="hl3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-navy px-6 py-4 border-t border-white/10">
+      <ul class="flex flex-col gap-4">
+        <li><a href="#nosotros" onclick="smoothScroll(event,'nosotros')" class="block text-white hover:text-gold font-semibold text-sm py-1 transition-colors">Nosotros</a></li>
+        <li><a href="#servicios" onclick="smoothScroll(event,'servicios')" class="block text-white hover:text-gold font-semibold text-sm py-1 transition-colors">Servicios</a></li>
+        <li><a href="#testimonios" onclick="smoothScroll(event,'testimonios')" class="block text-white hover:text-gold font-semibold text-sm py-1 transition-colors">Testimonios</a></li>
+        <li><a href="#contacto" onclick="smoothScroll(event,'contacto')" class="block text-white hover:text-gold font-semibold text-sm py-1 transition-colors">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Dark navy background with subtle pattern suggesting a library -->
+    <div class="absolute inset-0" style="background: linear-gradient(160deg, #071e32 0%, #0A2D4C 50%, #0d3a60 100%);"></div>
+    <!-- Subtle vertical lines texture -->
+    <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(90deg, white 0px, white 1px, transparent 1px, transparent 80px);"></div>
+    <!-- Warm overlay at bottom -->
+    <div class="absolute bottom-0 left-0 right-0 h-32" style="background: linear-gradient(to top, rgba(200,164,83,0.08), transparent);"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <h1 class="text-5xl md:text-7xl font-black text-white leading-tight mb-12" style="text-shadow: 0 2px 40px rgba(0,0,0,0.4);">
+        Asesoría legal<br>que transforma<br>tu negocio
       </h1>
-      <div class="w-20 h-0.5 bg-gold my-8"></div>
-      <p class="max-w-xl text-white/60 text-lg leading-relaxed mb-10">
-        Transformamos el derecho en una herramienta de crecimiento empresarial. Servicios jurídicos
-        claros, ágiles y diseñados para prevenir riesgos y potenciar oportunidades.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4">
-        <a
-          href="/servicios"
-          class="bg-gold text-navy font-bold px-8 py-4 text-sm tracking-wide hover:bg-gold/90 transition-colors duration-200 inline-block text-center"
-        >
-          Ver soluciones
-        </a>
-        <a
-          href="/contacto"
-          class="border border-white/40 text-white px-8 py-4 text-sm tracking-wide hover:border-white transition-colors duration-200 inline-block text-center"
-        >
-          Agendar asesoría
-        </a>
-      </div>
+      <!-- Double chevron scroll indicator -->
+      <button onclick="smoothScroll(event,'proposito')" class="focus:outline-none mx-auto block" style="animation: bounce 2.2s ease-in-out infinite;" aria-label="Ver más">
+        <svg width="64" height="52" viewBox="0 0 64 52" fill="none">
+          <polyline points="8,4 32,24 56,4" stroke="#C8A453" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <polyline points="8,24 32,44 56,24" stroke="#C8A453" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </button>
     </div>
   </section>
 
-  <!-- ===== SECTION 2: PROPUESTA ===== -->
-  <section class="bg-white py-28">
-    <div class="max-w-7xl mx-auto px-8">
-      <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-8">NUESTRA PROPUESTA</p>
-      <div class="grid md:grid-cols-2 gap-20 items-start">
-        <!-- Left -->
-        <h2 class="text-4xl md:text-5xl font-black text-navy leading-tight">
-          El derecho como herramienta de optimización y crecimiento
-        </h2>
-        <!-- Right -->
-        <div>
-          <p class="text-dark-text text-base leading-relaxed mb-6">
-            En Uptres Legal partimos de una idea simple: el derecho no debe frenar a una empresa,
-            debe ayudarla a crecer. Por eso no trabajamos desde esquemas tradicionales. Diseñamos
-            servicios jurídicos estructurados como soluciones concretas, pensadas para responder a
-            necesidades específicas y ejecutarse de forma clara, ágil y sencilla. Nuestro enfoque
-            combina análisis jurídico con lógica empresarial, permitiendo que cada decisión tenga
-            sustento, cada proceso tenga orden y cada riesgo pueda ser anticipado.
-          </p>
-          <div class="w-12 h-px bg-gold my-6"></div>
-          <p class="text-navy font-semibold text-lg leading-snug">
-            Nos enfocamos en la prevención, la estructuración y la toma de decisiones estratégicas.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION 3: SOLUCIONES ===== -->
-  <section class="py-28" style="background-color: #FAFAF8;">
-    <div class="max-w-7xl mx-auto px-8">
-      <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-4">NUESTRAS SOLUCIONES</p>
-      <h2 class="text-3xl md:text-4xl font-black text-navy max-w-2xl mb-16 leading-tight">
-        Contamos con planes estratégicos diseñados como soluciones concretas a problemas reales
-      </h2>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Card: Crea tu empresa -->
-        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
-          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-            <rect x="3" y="7" width="18" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
-          </svg>
-          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Crea tu empresa</h3>
-          <p class="text-dark-text text-sm leading-relaxed flex-1">
-            Formaliza tu emprendimiento con una base jurídica sólida y estable.
-          </p>
-          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
-        </div>
-
-        <!-- Card: Protege tu marca -->
-        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
-          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Protege tu marca</h3>
-          <p class="text-dark-text text-sm leading-relaxed flex-1">
-            Asegura el activo intangible más importante de tu negocio y evita conflictos futuros.
-          </p>
-          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
-        </div>
-
-        <!-- Card: Cumplimiento laboral -->
-        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
-          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Cumplimiento laboral</h3>
-          <p class="text-dark-text text-sm leading-relaxed flex-1">
-            Minimiza riesgos legales y fortalece la estructura laboral de tu empresa.
-          </p>
-          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
-        </div>
-
-        <!-- Card: Recuperación de Cartera -->
-        <div class="bg-white border border-gray-100 rounded-xl p-8 hover:shadow-md hover:border-gold/30 transition-all duration-300 group flex flex-col">
-          <svg class="text-gold" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
-          <h3 class="text-navy font-bold text-lg mt-4 mb-2">Recuperación de Cartera</h3>
-          <p class="text-dark-text text-sm leading-relaxed flex-1">
-            Te ayudamos en el proceso de recuperación y cobro de la cartera vencida.
-          </p>
-          <div class="w-8 h-0.5 bg-gold mt-6 group-hover:w-full transition-all duration-500"></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SECTION 4: ENFOQUE ===== -->
-  <section class="bg-white py-24">
+  <!-- ===== NUESTRO PROPÓSITO ===== -->
+  <section id="proposito" class="bg-white py-28">
     <div class="max-w-7xl mx-auto px-8">
       <div class="grid md:grid-cols-2 gap-20 items-start">
-
-        <!-- Left: heading + description -->
+        <!-- Left: título grande -->
         <div>
-          <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-4">ENFOQUE UPTRES</p>
-          <h2 class="text-4xl font-black text-navy mb-4 leading-tight">
-            Más que abogados, aliados estratégicos
+          <h2 class="text-4xl md:text-5xl font-black text-navy leading-tight">
+            Nuestro<br>Propósito
           </h2>
+        </div>
+        <!-- Right: texto -->
+        <div>
+          <p class="text-dark-text text-base leading-relaxed mb-5">
+            En Uptres Legal partimos de una idea simple: el derecho no debe frenar a una empresa, debe ayudarla a crecer. Por eso no trabajamos desde esquemas tradicionales. Diseñamos servicios jurídicos estructurados como soluciones concretas, pensadas para responder a necesidades específicas y ejecutarse de forma clara, ágil y sencilla.
+          </p>
+          <p class="text-dark-text text-base leading-relaxed mb-5">
+            Nuestro enfoque combina análisis jurídico con lógica empresarial, permitiendo que cada decisión tenga sustento, cada proceso tenga orden y cada riesgo pueda ser anticipado.
+          </p>
           <p class="text-dark-text text-base leading-relaxed">
-            Brindamos soluciones jurídicas diseñadas a la medida de cada cliente, con enfoque
-            estratégico, responsabilidad y compromiso. Más que un servicio, ofrecemos respaldo,
-            seguridad y la tranquilidad de tomar decisiones informadas.
+            Facilitamos el acceso a servicios jurídicos de calidad trabajando desde la eficiencia, la estrategia y la ejecución, integrando el conocimiento jurídico con procesos optimizados que facilitan su implementación en la realidad del negocio.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="servicios" class="relative py-28 overflow-hidden">
+    <!-- Gold gradient background (como el mockup) -->
+    <div class="absolute inset-0" style="background: linear-gradient(150deg, #a87828 0%, #c8a453 40%, #d4af5a 70%, #b8922e 100%);"></div>
+    <!-- Subtle dot pattern -->
+    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-8">
+
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-black text-white mb-8" style="text-shadow: 0 2px 20px rgba(0,0,0,0.2);">Servicios</h2>
+        <div class="inline-block bg-navy px-10 py-4 rounded-full shadow-xl">
+          <p class="text-white font-bold text-lg tracking-wide">Asesoría legal que transforma tu negocio</p>
+        </div>
+      </div>
+
+      <!-- Service cards with circle icons (like the mockup) -->
+      <div class="grid md:grid-cols-3 gap-10 mt-14">
+
+        <div class="group text-center">
+          <div class="w-24 h-24 rounded-full bg-white mx-auto mb-6 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0A2D4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="7" width="18" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+            </svg>
+          </div>
+          <h3 class="text-white font-black text-xl mb-3">Crea tu empresa</h3>
+          <p class="text-white/85 text-sm leading-relaxed max-w-xs mx-auto">
+            Formaliza tu emprendimiento con una base jurídica sólida y estable. Estructuramos cada empresa según su realidad, proyección y riesgos.
           </p>
         </div>
 
-        <!-- Right: pillars list -->
-        <div class="flex flex-col gap-5">
-          {[
-            'Enfoque empresarial del derecho',
-            'Servicios estructurados y claros',
-            'Prevención de riesgos',
-            'Acompañamiento cercano',
-            'Respuesta ágil y oportuna',
-          ].map((item) => (
-            <div class="flex items-center gap-4">
-              <svg class="flex-shrink-0 text-gold" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-                <polyline points="4,14 10,20 20,6"/>
-              </svg>
-              <span class="text-navy font-medium text-base">{item}</span>
-            </div>
-          ))}
+        <div class="group text-center">
+          <div class="w-24 h-24 rounded-full bg-white mx-auto mb-6 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0A2D4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="text-white font-black text-xl mb-3">Protege tu marca</h3>
+          <p class="text-white/85 text-sm leading-relaxed max-w-xs mx-auto">
+            Asegura el activo intangible más importante de tu negocio y evita conflictos futuros. Analizamos el contexto para una protección estratégica real.
+          </p>
+        </div>
+
+        <div class="group text-center">
+          <div class="w-24 h-24 rounded-full bg-white mx-auto mb-6 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0A2D4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="text-white font-black text-xl mb-3">Cumplimiento laboral</h3>
+          <p class="text-white/85 text-sm leading-relaxed max-w-xs mx-auto">
+            Construimos estructuras laborales que evitan problemas antes de que ocurran. Minimiza riesgos y fortalece tu organización.
+          </p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ===== SECTION 5: CTA FINAL ===== -->
-  <section class="bg-navy py-24">
-    <div class="max-w-4xl mx-auto px-8 text-center">
-      <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
-        Protege tu empresa hoy y evita problemas mañana
-      </h2>
-      <p class="text-white/60 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-        Brindamos soluciones jurídicas diseñadas a la medida de cada cliente, con enfoque
-        estratégico, responsabilidad y compromiso.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a
-          href="/servicios"
-          class="bg-gold text-navy font-bold px-8 py-4 text-sm tracking-wide hover:bg-gold/90 transition-colors duration-200 inline-block"
-        >
-          Ver soluciones
-        </a>
-        <a
-          href="/contacto"
-          class="border border-white/40 text-white px-8 py-4 text-sm tracking-wide hover:border-white transition-colors duration-200 inline-block"
-        >
-          Agendar asesoría
-        </a>
+  <!-- ===== NOSOTROS ===== -->
+  <section id="nosotros" class="bg-white py-24">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+
+        <!-- Left: texto -->
+        <div>
+          <p class="text-gold uppercase tracking-[0.3em] text-xs font-semibold mb-4">NUESTRO EQUIPO</p>
+          <p class="text-dark-text text-base leading-relaxed mb-5">
+            Uptres Legal es una firma orientada a brindar soluciones jurídicas empresariales con enfoque estratégico, acompañando a emprendedores y empresas en cada etapa de su crecimiento.
+          </p>
+          <p class="text-dark-text text-base leading-relaxed mb-5">
+            Actuamos con criterio, responsabilidad y visión estratégica, ofreciendo soluciones diseñadas a la medida de cada cliente. Construimos relaciones basadas en la confianza, la transparencia y el cumplimiento.
+          </p>
+          <div class="flex flex-col gap-3 mt-6">
+            {['Enfoque empresarial del derecho','Servicios estructurados y claros','Prevención de riesgos','Acompañamiento cercano','Respuesta ágil y oportuna'].map(item => (
+              <div class="flex items-center gap-3">
+                <svg class="flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8A453" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,14 10,20 20,6"/></svg>
+                <span class="text-navy font-medium text-sm">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: photo placeholder + decorative chevrons -->
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden bg-gray-50 border border-gray-100 aspect-[4/5] flex items-center justify-center">
+            <div class="text-center p-12">
+              <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#C8A453" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 opacity-30">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <p class="text-gray-300 text-sm">Foto del equipo próximamente</p>
+            </div>
+          </div>
+          <!-- Chevrons decorativos (igual al mockup) -->
+          <div class="absolute -bottom-4 right-10 z-10">
+            <svg width="56" height="46" viewBox="0 0 56 46" fill="none">
+              <polyline points="6,4 28,22 50,4" stroke="#C8A453" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <polyline points="6,22 28,40 50,22" stroke="#C8A453" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
+
+  <!-- ===== TESTIMONIOS ===== -->
+  <section id="testimonios" class="relative py-28 overflow-hidden">
+    <!-- Dark navy like the mockup -->
+    <div class="absolute inset-0 bg-navy"></div>
+    <div class="absolute inset-0 opacity-8" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(200,164,83,0.15) 80px, rgba(200,164,83,0.15) 81px);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-8">
+      <h2 class="text-5xl md:text-6xl font-black text-white text-center mb-16" style="text-shadow: 0 2px 20px rgba(0,0,0,0.3);">Testimonios</h2>
+
+      <div class="relative">
+        <!-- Left arrow -->
+        <button id="prev-btn" class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full hover:bg-gold flex items-center justify-center transition-all duration-200" style="background:rgba(255,255,255,0.15);" aria-label="Anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <div class="overflow-hidden mx-12" id="testimonials-track">
+          <div id="testimonials-inner" class="flex gap-6 transition-transform duration-500 ease-in-out">
+
+            <div class="testimonial-card flex-shrink-0 w-full md:w-[calc(50%-12px)] rounded-2xl p-7 border" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.1);">
+              <div class="w-16 h-16 rounded-xl mb-5 overflow-hidden bg-gradient-to-br from-gray-300 to-gray-500 flex items-center justify-center">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              </div>
+              <p class="text-white/80 text-sm leading-relaxed italic mb-5">
+                "Uptres Legal nos ayudó a formalizar nuestra empresa de manera rápida y eficiente. Su enfoque estratégico fue clave para estructurar bien el negocio desde el principio."
+              </p>
+              <p class="text-gold font-bold text-sm">Cliente Uptres Legal</p>
+              <p class="text-white/40 text-xs mt-1">Bogotá, D.C. - Colombia</p>
+            </div>
+
+            <div class="testimonial-card flex-shrink-0 w-full md:w-[calc(50%-12px)] rounded-2xl p-7 border" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.1);">
+              <div class="w-16 h-16 rounded-xl mb-5 overflow-hidden bg-gradient-to-br from-gray-300 to-gray-500 flex items-center justify-center">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              </div>
+              <p class="text-white/80 text-sm leading-relaxed italic mb-5">
+                "El registro de nuestra marca fue un proceso claro y sin complicaciones. Nos dieron acompañamiento en cada paso y ahora operamos con total seguridad jurídica."
+              </p>
+              <p class="text-gold font-bold text-sm">Cliente Uptres Legal</p>
+              <p class="text-white/40 text-xs mt-1">Bogotá, D.C. - Colombia</p>
+            </div>
+
+            <div class="testimonial-card flex-shrink-0 w-full md:w-[calc(50%-12px)] rounded-2xl p-7 border" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.1);">
+              <div class="w-16 h-16 rounded-xl mb-5 overflow-hidden bg-gradient-to-br from-gray-300 to-gray-500 flex items-center justify-center">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              </div>
+              <p class="text-white/80 text-sm leading-relaxed italic mb-5">
+                "Gracias a Uptres Legal logramos estructurar nuestros contratos laborales correctamente. Su enfoque preventivo nos ha ahorrado muchos problemas a futuro."
+              </p>
+              <p class="text-gold font-bold text-sm">Cliente Uptres Legal</p>
+              <p class="text-white/40 text-xs mt-1">Bogotá, D.C. - Colombia</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right arrow -->
+        <button id="next-btn" class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full hover:bg-gold flex items-center justify-center transition-all duration-200" style="background:rgba(255,255,255,0.15);" aria-label="Siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contacto" class="py-16" style="background: linear-gradient(135deg, #a87828 0%, #c8a453 50%, #d4b050 100%);">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="flex flex-col md:flex-row items-start justify-between gap-12">
+
+        <!-- Logo blanco + tagline -->
+        <div class="flex flex-col gap-4">
+          <svg width="100" height="70" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="52" font-family="Arial Black, sans-serif" font-weight="900" font-size="58" fill="white">UP</text>
+            <polyline points="110,6 128,26 146,6" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="110,24 128,44 146,24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="110,42 128,62 146,42" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="108" font-family="Arial Black, sans-serif" font-weight="900" font-size="58" fill="white">TRES</text>
+            <text x="10" y="132" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="8" fill="white">LEGAL</text>
+          </svg>
+        </div>
+
+        <!-- Info + redes -->
+        <div class="flex flex-col gap-2">
+          <p class="text-white font-bold text-base">Asesoría legal que transforma tu negocio</p>
+          <a href="tel:+573181036508" class="text-white/80 text-sm hover:text-white transition-colors">(+57) 318 103 6508</a>
+          <p class="text-white/80 text-sm">Bogotá, D.C. - Colombia</p>
+
+          <!-- Social icons -->
+          <div class="flex items-center gap-3 mt-4">
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-200" style="background:rgba(255,255,255,0.2);" aria-label="TikTok">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-200" style="background:rgba(255,255,255,0.2);" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-200" style="background:rgba(255,255,255,0.2);" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/uptres-legal" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors duration-200" style="background:rgba(255,255,255,0.2);" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t mt-10 pt-6 text-center" style="border-color:rgba(255,255,255,0.2);">
+        <p class="text-white/60 text-xs">Todos los derechos reservados &copy; 2025 Uptres Legal S.A.S.</p>
+      </div>
+    </div>
+  </footer>
 
 </Layout>
+
+<style>
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(10px); }
+  }
+
+  .nav-link {
+    color: white;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: #C8A453; }
+</style>
+
+<script>
+  // Smooth scroll helper
+  function smoothScroll(e: Event, id: string) {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('mobile-menu')?.classList.add('hidden');
+  }
+  (window as any).smoothScroll = smoothScroll;
+
+  // Navbar: transparent over hero, navy once scrolled
+  const navbar    = document.getElementById('navbar')!;
+  const logoColor = document.getElementById('logo-color')!;
+  const logoWhite = document.getElementById('logo-white')!;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      navbar.classList.add('bg-navy', 'shadow-lg');
+      logoColor.style.display = 'none';
+      logoWhite.style.display = 'block';
+    } else {
+      navbar.classList.remove('bg-navy', 'shadow-lg');
+      logoColor.style.display = 'block';
+      logoWhite.style.display = 'none';
+    }
+  });
+
+  // Hamburger toggle
+  const hamburger  = document.getElementById('hamburger')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+  // Testimonials carousel
+  const inner = document.getElementById('testimonials-inner')!;
+  const cards = inner.querySelectorAll('.testimonial-card');
+  let cur = 0;
+
+  function visible() { return window.innerWidth >= 768 ? 2 : 1; }
+
+  function slide() {
+    const vis    = visible();
+    const total  = cards.length;
+    const max    = Math.max(0, total - vis);
+    if (cur > max) cur = max;
+    const trackW = (inner.parentElement as HTMLElement).clientWidth;
+    const gap    = 24;
+    const w      = vis === 2 ? (trackW - gap) / 2 : trackW;
+    inner.style.transform = `translateX(-${cur * (w + gap)}px)`;
+  }
+
+  document.getElementById('next-btn')!.addEventListener('click', () => {
+    if (cur < cards.length - visible()) { cur++; slide(); }
+  });
+  document.getElementById('prev-btn')!.addEventListener('click', () => {
+    if (cur > 0) { cur--; slide(); }
+  });
+  window.addEventListener('resize', slide);
+</script>
