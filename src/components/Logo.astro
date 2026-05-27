@@ -6,50 +6,11 @@ interface Props {
 
 const { size = 1, mode = 'default' } = Astro.props;
 
-// default / mono-light → dark backgrounds (footer, hero): UP=gold, TRES=white, LEGAL=white, chevrons: gold/white/gold
-// mono-navy            → light backgrounds (navbar white): official brand colors: UP=gold, TRES=navy, LEGAL=navy, chevrons: gold/navy/gold
-// mono-gold            → all gold (decorative use)
-const c = {
-  'default':    { up: '#DBA865', tres: '#FFFFFF', legal: '#FFFFFF', ch1: '#DBA865', ch2: '#FFFFFF', ch3: '#DBA865' },
-  'mono-light': { up: '#DBA865', tres: '#FFFFFF', legal: '#FFFFFF', ch1: '#DBA865', ch2: '#FFFFFF', ch3: '#DBA865' },
-  'mono-navy':  { up: '#DBA865', tres: '#0A2D4C', legal: '#0A2D4C', ch1: '#DBA865', ch2: '#0A2D4C', ch3: '#DBA865' },
-  'mono-gold':  { up: '#DBA865', tres: '#DBA865', legal: '#DBA865', ch1: '#DBA865', ch2: '#DBA865', ch3: '#DBA865' },
-}[mode];
+const width = Math.round(180 * size);
 
-const s        = size;
-const fs       = 60  * s;   // UP / TRES font size
-const legalFs  = 20  * s;   // LEGAL font size
-const chevW    = 90  * s;   // chevron SVG width
-const chevH    = 72  * s;   // chevron SVG height
-const rowGap   =  4  * s;   // gap between UP and chevrons (horizontal)
-const legalLS  = '0.42em';  // letter-spacing for LEGAL
+// mono-navy = fondo claro (navbar blanco) → logo color oficial
+// default / mono-light / mono-gold = fondo oscuro (footer navy) → logo dorado
+const src = mode === 'mono-navy' ? '/logo-principal.png' : '/logo-dorado.png';
 ---
 
-<div style={`display:inline-flex;flex-direction:column;align-items:flex-start;font-family:'Montserrat',sans-serif;line-height:1;`}>
-
-  <!-- Row 1: UP  +  three stacked chevrons -->
-  <div style={`display:flex;align-items:center;gap:${rowGap}px;`}>
-    <span style={`font-weight:900;font-size:${fs}px;color:${c.up};letter-spacing:-0.02em;line-height:1;`}>UP</span>
-    <svg
-      width={chevW}
-      height={chevH}
-      viewBox="0 0 90 72"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <!-- top chevron (gold) -->
-      <path d="M 8 28 L 45 4  L 82 28" stroke={c.ch1} stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- middle chevron (navy) -->
-      <path d="M 4 48 L 45 24 L 86 48" stroke={c.ch2} stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- bottom chevron (gold) -->
-      <path d="M 8 68 L 45 44 L 82 68" stroke={c.ch3} stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
-
-  <!-- Row 2: TRES -->
-  <span style={`font-weight:900;font-size:${fs}px;color:${c.tres};letter-spacing:-0.02em;line-height:1;margin-top:${2*s}px;`}>TRES</span>
-
-  <!-- Row 3: LEGAL -->
-  <span style={`font-weight:700;font-size:${legalFs}px;color:${c.legal};letter-spacing:${legalLS};align-self:stretch;text-align:center;margin-top:${6*s}px;`}>LEGAL</span>
-
-</div>
+<img src={src} width={width} alt="Uptres Legal" style="display:block;" />
