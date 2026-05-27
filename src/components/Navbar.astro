@@ -1,21 +1,20 @@
 ---
 import Logo from './Logo.astro';
 ---
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
 
-    <!-- Logo: two versions, JS switches which is visible -->
+    <!-- Logo -->
     <a href="/" class="flex-shrink-0">
-      <span id="logo-on-dark"><Logo size={0.55} mode="mono-light" /></span>
-      <span id="logo-on-light" style="display:none;"><Logo size={0.55} mode="default" /></span>
+      <Logo size={0.55} mode="mono-navy" />
     </a>
 
     <!-- Desktop links -->
     <ul class="hidden md:flex items-center gap-8">
-      <li><a href="/" class="text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Inicio</a></li>
-      <li><a href="/servicios" class="text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Servicios</a></li>
-      <li><a href="/nosotros" class="text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Nosotros</a></li>
-      <li><a href="/contenido" class="text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Contenido</a></li>
+      <li><a href="/" class="text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Inicio</a></li>
+      <li><a href="/servicios" class="text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Servicios</a></li>
+      <li><a href="/nosotros" class="text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Nosotros</a></li>
+      <li><a href="/contenido" class="text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide">Contenido</a></li>
       <li>
         <a href="/contacto" class="border border-gold text-gold hover:bg-gold hover:text-navy transition-all duration-200 font-semibold text-sm tracking-wide px-4 py-2 rounded">
           Contacto
@@ -30,19 +29,19 @@ import Logo from './Logo.astro';
       aria-label="Abrir menú"
       aria-expanded="false"
     >
-      <span id="ham-line-1" class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
-      <span id="ham-line-2" class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
-      <span id="ham-line-3" class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
+      <span id="ham-line-1" class="block w-6 h-0.5 bg-navy transition-all duration-300"></span>
+      <span id="ham-line-2" class="block w-6 h-0.5 bg-navy transition-all duration-300"></span>
+      <span id="ham-line-3" class="block w-6 h-0.5 bg-navy transition-all duration-300"></span>
     </button>
   </div>
 
   <!-- Mobile dropdown -->
-  <div id="mobile-menu" class="md:hidden hidden bg-navy border-t border-light-blue/20 px-6 py-4">
+  <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-100 px-6 py-4">
     <ul class="flex flex-col gap-4">
-      <li><a href="/" class="block text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Inicio</a></li>
-      <li><a href="/servicios" class="block text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Servicios</a></li>
-      <li><a href="/nosotros" class="block text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Nosotros</a></li>
-      <li><a href="/contenido" class="block text-white hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Contenido</a></li>
+      <li><a href="/" class="block text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Inicio</a></li>
+      <li><a href="/servicios" class="block text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Servicios</a></li>
+      <li><a href="/nosotros" class="block text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Nosotros</a></li>
+      <li><a href="/contenido" class="block text-navy hover:text-gold transition-colors duration-200 font-medium text-sm tracking-wide py-1">Contenido</a></li>
       <li>
         <a href="/contacto" class="inline-block border border-gold text-gold hover:bg-gold hover:text-navy transition-all duration-200 font-semibold text-sm tracking-wide px-4 py-2 rounded mt-1">
           Contacto
@@ -54,42 +53,22 @@ import Logo from './Logo.astro';
 
 <script>
   const navbar    = document.getElementById('navbar');
-  const logoDark  = document.getElementById('logo-on-dark');
-  const logoLight = document.getElementById('logo-on-light');
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
   const hamLine1  = document.getElementById('ham-line-1');
   const hamLine2  = document.getElementById('ham-line-2');
   const hamLine3  = document.getElementById('ham-line-3');
 
-  // Detect if the hero (first section in main) is dark navy
-  const hero = document.querySelector('main section:first-child');
-  const heroBg = hero ? window.getComputedStyle(hero).backgroundColor : '';
-  // rgb(10, 45, 76) = #0A2D4C navy
-  const heroIsDark = heroBg === 'rgb(10, 45, 76)' || heroBg === 'rgb(10, 45, 78)';
-
-  function setLogoMode(dark: boolean) {
-    if (logoDark && logoLight) {
-      logoDark.style.display  = dark ? 'inline' : 'none';
-      logoLight.style.display = dark ? 'none'   : 'inline';
-    }
-  }
-
-  // Set initial logo based on hero background
-  setLogoMode(heroIsDark);
-
-  // On scroll: navbar becomes navy → use light logo
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
-      navbar?.classList.add('bg-navy', 'shadow-lg');
-      setLogoMode(true);
+      navbar?.classList.add('shadow-md');
+      navbar?.classList.remove('shadow-sm');
     } else {
-      navbar?.classList.remove('bg-navy', 'shadow-lg');
-      setLogoMode(heroIsDark);
+      navbar?.classList.remove('shadow-md');
+      navbar?.classList.add('shadow-sm');
     }
   });
 
-  // Hamburger toggle
   let isOpen = false;
   hamburger?.addEventListener('click', () => {
     isOpen = !isOpen;
