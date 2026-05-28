@@ -2,12 +2,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0A2D4C;
-  --color-gold: #C8A453;
-  --color-light-blue: #C7CBF2;
+  --color-navy:      #0A2D4C;
+  --color-gold:      #C8A453;
+  --color-light-blue:#C7CBF2;
   --color-dark-text: #3B4A56;
 
   --font-sans: 'Montserrat', sans-serif;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+.hero-zoom {
+  animation: heroZoom 14s ease-out forwards;
 }
 
 @layer base {

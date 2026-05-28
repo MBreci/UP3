@@ -2,9 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 
 const teamMembers = [
-  { initials: 'K', name: 'Karen', role: 'Abogada', note: 'Perfil profesional próximamente' },
-  { initials: 'J', name: 'Julián', role: 'Abogado', note: 'Perfil profesional próximamente' },
-  { initials: 'MB', name: 'Miguel Breci Ramírez', role: 'Abogado', note: 'Perfil profesional próximamente' },
+  { initials: 'K', name: 'Karen Palacios', role: 'Abogada', note: 'Abogada y Especialista en Derecho Laboral y de la Seguridad Social de la Universidad Rosario de Bogotá.' },
+  { initials: 'J', name: 'Julián Bernal', role: 'Abogado', note: 'Abogado de la Universidad la Gran Colombia. Especialista en Derecho Comercial de la Universidad Nacional de Colombia.' },
+  { initials: 'MB', name: 'Miguel Breci', role: 'Abogado', note: 'Abogado de la Universidad Externado de Colombia. LL.M en Derecho Comercial Internacional de la Universidad Sapienza de Roma.' },
 ];
 ---
 
@@ -78,7 +78,7 @@ const teamMembers = [
             <h3 class="text-navy font-bold text-lg mt-5">{member.name}</h3>
             <div class="w-8 h-0.5 bg-gold my-3"></div>
             <p class="text-xs uppercase tracking-widest text-dark-text/60">{member.role}</p>
-            <p class="text-sm italic text-dark-text/50 mt-2">{member.note}</p>
+            <p class="text-sm text-dark-text/70 mt-3 leading-relaxed">{member.note}</p>
           </div>
         ))}
       </div>
