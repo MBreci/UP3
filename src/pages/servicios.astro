@@ -7,6 +7,54 @@ const waLaboral = `https://wa.me/573163918418?text=${waMsg}`;
 const waEmpresa = `https://wa.me/573181036508?text=${waMsg}`;
 
 const waSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+const areas = [
+  {
+    title: 'Empresas y negocios',
+    desc: 'Asesoría integral para el crecimiento y la protección de su empresa.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/></svg>`,
+  },
+  {
+    title: 'Propiedad intelectual',
+    desc: 'Protegemos sus activos intangibles: marcas, patentes y derechos de autor.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M14.31 8a4 4 0 1 0 0 8H9"/></svg>`,
+  },
+  {
+    title: 'Familia y patrimonio',
+    desc: 'Soluciones jurídicas para proteger a las personas y su patrimonio.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  },
+  {
+    title: 'Medio ambiente y créditos de carbono',
+    desc: 'Asesoría legal para proyectos sostenibles y cumplimiento ambiental.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+  },
+  {
+    title: 'Laboral y pensiones',
+    desc: 'Acompañamiento en relaciones laborales y asuntos pensionales.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
+  },
+  {
+    title: 'Protección de derechos fundamentales',
+    desc: 'Defensa de sus derechos a través de acciones de tutela.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+  },
+  {
+    title: 'Recuperación de cartera',
+    desc: 'Estrategias efectivas para la recuperación de obligaciones.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
+  },
+  {
+    title: 'Consumidor',
+    desc: 'Defensa de los derechos del consumidor.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+  },
+  {
+    title: 'Cumplimiento',
+    desc: 'Normativo y prevención de riesgos.',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><polyline points="9 12 11 14 15 10"/></svg>`,
+  },
+];
 ---
 
 <Layout
@@ -26,6 +74,44 @@ const waSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill=
         Servicios jurídicos estructurados como soluciones concretas, orientados a resolver necesidades
         específicas de emprendedores y empresas en distintas etapas de crecimiento.
       </p>
+    </div>
+  </section>
+
+  <!-- ===== ÁREAS DE TRABAJO ===== -->
+  <section class="py-24" style="background-color: #FAFAF8;">
+    <div class="max-w-7xl mx-auto px-8">
+      <p class="text-gold uppercase tracking-[0.2em] text-xs font-medium mb-4">ÁREAS DE PRÁCTICA</p>
+      <h2 class="text-3xl md:text-4xl font-black text-navy mb-3 leading-tight">
+        Asesoría Jurídica
+      </h2>
+      <p class="text-dark-text text-base max-w-xl mb-12">
+        Prestamos servicios en las siguientes áreas de trabajo:
+      </p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {areas.map((area) => (
+          <div class="group bg-white border border-gray-100 rounded-xl p-5 hover:shadow-lg hover:border-gold/40 hover:-translate-y-1 transition-all duration-300 cursor-default flex gap-4 items-start">
+            <div class="flex-shrink-0 w-11 h-11 rounded-lg bg-navy/5 flex items-center justify-center text-gold group-hover:bg-gold/10 group-hover:scale-110 transition-all duration-300">
+              <Fragment set:html={area.icon} />
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-navy font-bold text-sm leading-snug mb-1 group-hover:text-gold transition-colors duration-300">{area.title}</h3>
+              <p class="text-dark-text/70 text-xs leading-relaxed">{area.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTOS INSIGNIA: CABECERA ===== -->
+  <section class="bg-navy py-16">
+    <div class="max-w-7xl mx-auto px-8">
+      <p class="text-gold uppercase tracking-[0.3em] text-xs font-medium mb-4">UPTRES LEGAL</p>
+      <h2 class="text-4xl md:text-5xl font-black text-white leading-none">
+        Productos Insignia
+      </h2>
+      <div class="w-20 h-0.5 bg-gold mt-6"></div>
     </div>
   </section>
 
