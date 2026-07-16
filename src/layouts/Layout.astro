@@ -9,7 +9,42 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Uptres Legal S.A.S. — Asesoría jurídica que impulsa tu negocio. Bogotá, Colombia.' } = Astro.props;
+const {
+  title,
+  description = 'Uptres Legal: abogados empresariales en Bogotá. Constitución de empresas, registro de marca, cumplimiento laboral y recuperación de cartera.',
+} = Astro.props;
+
+const SITE = 'https://uptreslegal.com';
+const pageTitle = title.includes('Uptres Legal') ? title : `${title} | Uptres Legal`;
+const canonical = new URL(Astro.url.pathname, SITE).href;
+const ogImage = `${SITE}/logo-principal.png`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: 'Uptres Legal S.A.S.',
+  alternateName: 'Uptres Legal',
+  url: SITE + '/',
+  logo: ogImage,
+  image: ogImage,
+  description:
+    'Firma de abogados empresariales en Bogotá, Colombia. Constitución de empresas, registro de marca, cumplimiento laboral y recuperación de cartera.',
+  email: 'Mbreci@uptreslegal.com',
+  telephone: '+573181036508',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bogotá',
+    addressCountry: 'CO',
+  },
+  areaServed: 'Colombia',
+  sameAs: ['https://www.linkedin.com/company/uptres-legal'],
+  makesOffer: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Constitución de empresas' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Registro de marca y propiedad intelectual' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Cumplimiento y asesoría laboral' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Recuperación de cartera' } },
+  ],
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -18,8 +53,19 @@ const { title, description = 'Uptres Legal S.A.S. — Asesoría jurídica que im
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} | Uptres Legal S.A.S.</title>
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/logouptres.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Uptres Legal" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="bg-white text-dark-text">
     <Navbar />
